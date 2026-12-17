@@ -229,7 +229,7 @@ footer{padding:22px 0;color:var(--mute);font-size:13px}
 </div>
 </div>
 </div></section>
-<footer><div class="wrap">More free practice: PortSwigger Web Security Academy · picoCTF · TryHackMe free web rooms. · Built by Varmaa · <a href="https://varmaa.me">varmaa.me</a><br><small>Privacy: for security, this site logs each page visit’s IP address, approximate location, network, browser and referrer. Logs are kept for 30 days and not shared.</small></div></footer>
+<footer><div class="wrap">More free practice: PortSwigger Web Security Academy · picoCTF · TryHackMe free web rooms. · Built by Varmaa · <a href="https://varmaa.me">varmaa.me</a><br><small>Privacy: for security, this site logs each page visit’s IP address, approximate location, network, browser and referrer. Logs are kept for 30 days and not shared. The chat assistant uses Cloudflare Workers AI; chat messages are not stored, and your IP is kept for 24 hours only to enforce rate limits.</small></div></footer>
 
 <script>
 {
@@ -255,6 +255,64 @@ t.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){e.preventDefault();go(-1
 t.addEventListener('scroll',()=>{n.textContent=(cur()+1)+' / '+c},{passive:true})});
 
 }
+</script>
+<style>
+.cb-fab{position:fixed;right:18px;bottom:18px;z-index:50;height:52px;padding:0 18px;border:0;border-radius:26px;background:var(--red);color:#fff;font:600 15px "Inter Tight",Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;gap:8px}
+.cb-fab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cb{margin:0;padding:0;position:fixed;right:18px;bottom:82px;z-index:51;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100dvh - 110px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
+.cb[hidden]{display:none}
+.cb-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--term);color:#fff;border-bottom:3px solid var(--red)}
+.cb-hd b{font:600 15px "Inter Tight",Inter,sans-serif}.cb-hd small{display:block;color:#a3abb2;font-size:12px}
+.cb-x{background:none;border:0;color:#fff;font-size:22px;width:44px;height:44px;cursor:pointer}
+.cb-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.5}
+.cb-m{max-width:88%;padding:9px 12px;border-radius:8px;overflow-wrap:anywhere}
+.cb-m.u{align-self:flex-end;background:var(--red);color:#fff}
+.cb-m.a{align-self:flex-start;background:var(--bg)}
+.cb-m.e{align-self:flex-start;background:transparent;border:1px solid var(--red);color:var(--ink)}
+.cb-m pre{background:var(--term);color:#eef1f3;padding:8px 10px;border-radius:6px;overflow-x:auto;margin:6px 0;font:13px/1.45 "JetBrains Mono",monospace;white-space:pre}
+.cb-m code{font:13px "JetBrains Mono",monospace;background:rgba(127,127,127,.18);padding:1px 4px;border-radius:3px}
+.cb-m pre code{background:none;padding:0}
+.cb-sug{display:flex;flex-wrap:wrap;gap:6px}
+.cb-sug button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:7px 11px;font-size:13px;cursor:pointer;min-height:34px}
+.cb-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.cb-f textarea{flex:1;resize:none;height:44px;max-height:120px;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink);font:15px Inter,sans-serif}
+.cb-f button{width:64px;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.cb-f button:disabled{opacity:.5;cursor:default}
+.cb-note{font-size:11.5px;color:var(--mute);padding:0 12px 8px}
+@media(max-width:520px){.cb{right:12px;bottom:76px}.cb-fab{right:12px;bottom:12px}}
+</style>
+<button class="cb-fab" id="cbOpen" aria-controls="cbPanel" aria-expanded="false"><span aria-hidden="true">&#9654;_</span> Ask the CTF assistant</button>
+<div class="cb" id="cbPanel" hidden role="dialog" aria-label="CTF study assistant">
+  <div class="cb-hd"><div><b>CTF study assistant</b><small>Hints and explanations, never flags</small></div><button class="cb-x" id="cbClose" aria-label="Close assistant">&times;</button></div>
+  <div class="cb-log" id="cbLog" aria-live="polite">
+    <div class="cb-m a">Hi! Ask me about SQL injection, XSS, Wireshark, Natas, or anything else in this kit. I'll give hints and explanations, but not flags or passwords.</div>
+    <div class="cb-sug" id="cbSug">
+      <button>What is IDOR, with an example?</button>
+      <button>Hint for Natas level 4?</button>
+      <button>Useful Wireshark filters for DNS?</button>
+      <button>How do I start a web CTF challenge?</button>
+    </div>
+  </div>
+  <form class="cb-f" id="cbForm"><textarea id="cbIn" rows="1" maxlength="1000" placeholder="Ask a question…" aria-label="Your question"></textarea><button id="cbSend">Send</button></form>
+  <p class="cb-note">AI answers can be wrong. Practise only on targets you're allowed to test.</p>
+</div>
+<script>
+(()=>{const $=i=>document.getElementById(i),panel=$("cbPanel"),open=$("cbOpen"),log=$("cbLog"),form=$("cbForm"),inp=$("cbIn"),send=$("cbSend");const hist=[];let busy=false;
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=t=>{const parts=t.split(/```[a-zA-Z0-9_-]*\n?/);return parts.map((p,i)=>i%2?"<pre><code>"+esc(p.replace(/\n$/,""))+"</code></pre>":esc(p).replace(/^#{1,4} (.+)$/gm,"<b>$1</b>").replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")).join("")};
+const add=(cls,html)=>{const d=document.createElement("div");d.className="cb-m "+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const toggle=v=>{panel.hidden=!v;open.setAttribute("aria-expanded",v);if(v)inp.focus()};
+open.onclick=()=>toggle(panel.hidden);$("cbClose").onclick=()=>{toggle(false);open.focus()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){toggle(false);open.focus()}});
+async function ask(q){q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;const s=$("cbSug");if(s)s.remove();
+add("u",esc(q));hist.push({role:"user",content:q});inp.value="";const w=add("a","Thinking…");
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-10)})});
+const j=await r.json().catch(()=>({}));if(r.ok&&j.reply){w.innerHTML=md(j.reply);hist.push({role:"assistant",content:j.reply})}else{w.className="cb-m e";w.textContent=j.error||"Something went wrong. Please try again.";hist.pop()}}
+catch{w.className="cb-m e";w.textContent="Couldn't reach the assistant. Check your connection.";hist.pop()}
+log.scrollTop=log.scrollHeight;busy=false;send.disabled=false;inp.focus()}
+form.onsubmit=e=>{e.preventDefault();ask(inp.value)};
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(inp.value)}});
+log.addEventListener("click",e=>{if(e.target.closest("#cbSug button"))ask(e.target.textContent)});})();
 </script>
 </body>
 </html>
