@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 1 CTF prep kit</title>
+<meta name="description" content="Study path, cheat sheets, slides and practice links for the HCLTech AMPlified S2 Level 1 CTF: web exploitation and network forensics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4a5259,#a3abb2);--line:light-dark(#b4bcc3,#30363c);--red:#e8251a;--term:#0d0f11}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}h3{font-size:19px;margin-bottom:6px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:14px}
+html{scroll-padding-top:72px}.wrap{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:48px 0;border-top:1px solid var(--line)}.lead{color:var(--mute);max-width:68ch;margin:0 0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--term);color:#eef1f3;padding:40px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}.hero p{color:#b7c0c7;margin:14px 0 22px;max-width:52ch}
+.tag{display:inline-block;font-size:13px;color:#fff;background:var(--red);padding:3px 10px;border-radius:3px;margin-bottom:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btns a{background:#eef1f3;color:#0d0f11;text-decoration:none;font-weight:600;padding:11px 16px;border-radius:4px;min-height:44px}
+.btns a.alt{background:transparent;color:#eef1f3;border:1px solid #3a4148}
+.term{background:#050607;border:1px solid #2a3036;border-radius:6px;padding:18px 20px;font:14px/1.7 "JetBrains Mono",monospace;color:#c9d1d7;white-space:pre;overflow-x:auto}
+.term b{color:var(--red);font-weight:400}.term i{color:#7fd88f;font-style:normal}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">HCLTech AMPlified S2 · Level 1 CTF</span>
+    <h1>Everything you need to start capturing web and forensics flags</h1>
+    <p>Two training decks, two videos and a free practice wargame, combined into one study path and cheat sheet. Work through it top to bottom, then practise on Natas.</p>
+    <div class="btns"><a href="#path">Start the study path</a><a class="alt" href="#natas">Jump to practice</a></div>
+  </div>
+<div class="term">root@ctf:~$ <b>curl -i</b> http://target/login
+username: admin' --
+password: ********
+<i>[+] Welcome, admin!</i>
+
+$ <b>wireshark</b> capture.pcapng
+09:12:00  Phone → Server A  120 B
+09:13:00  Phone → Server A  120 B
+09:14:00  Phone → Server A  120 B
+<i>[?] 60 s interval — what does it prove?</i></div>
+</div></header>
+
+<style>
+nav.jump{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.jump .scroll{display:flex;gap:4px;padding:6px 14px;max-width:1240px;margin:auto}
+nav.jump a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:4px}
+nav.jump a:hover,nav.jump a:focus-visible{background:var(--bg);outline:2px solid var(--red)}
+@media(max-width:900px){nav.jump{position:static}}
+</style>
+<nav class="jump"><div class="scroll">
+<a href="#path">Study path</a><a href="#decks">Decks</a><a href="#web">Web cheat sheet</a><a href="#forensics">Forensics notes</a><a href="#natas">Natas practice</a><a href="#videos">Videos</a><a href="#rules">Rules</a>
+</div></nav>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.steps li{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:14px;right:16px;font:700 28px "Inter Tight";color:var(--red)}
+.steps p{margin:0;color:var(--mute);font-size:15px}.steps small{display:block;margin-top:10px;font-weight:600;font-size:13px}
+</style>
+<section id="path"><div class="wrap">
+<h2>Study path: about five hours from zero to first flags</h2>
+<p class="lead">Each step builds on the one before. Times are rough guides for a beginner.</p>
+<ol class="steps" style="padding:0;margin:0">
+<li><h3>Web Exploitation deck</h3><p>How requests, cookies and servers work, then SQLi, XSS, IDOR and command injection.</p><small>~30 min · slides below</small></li>
+<li><h3>Watch the videos</h3><p>See the techniques done live before trying them yourself.</p><small>~1 hr · links below</small></li>
+<li><h3>Natas levels 0–10</h3><p>Recon, headers, cookies, path traversal and command injection on a real, legal target.</p><small>~2 hrs · browser + curl</small></li>
+<li><h3>Digital Forensics deck</h3><p>Evidence handling, packets, DNS/TCP/TLS and reading Wireshark for the network challenge.</p><small>~30 min · slides below</small></li>
+<li><h3>Natas 11–17 (stretch)</h3><p>XOR cookies, upload bypasses and blind SQL injection once the basics feel easy.</p><small>Optional</small></li>
+</ol>
+</div></section>
+
+<style>
+.decks{display:grid;gap:36px}
+.dk h3{font-size:22px}.dk .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.dk .ctl{display:flex;align-items:center;gap:8px}.dk .n{font:600 14px Inter;color:var(--mute);min-width:64px;text-align:center}
+.dk .dl{display:inline-flex;align-items:center;height:44px;text-decoration:none;border:1px solid var(--red);border-radius:4px;padding:0 14px;font:600 14px Inter;background:var(--red);color:#fff;border-color:var(--red)}.dk .dl[hidden]{display:none}.dk .msg{font-size:13px;color:var(--mute);margin:6px 0 0}
+.dk button{width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.dk button:focus-visible,.track:focus-visible{outline:2px solid var(--red)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:6px;scrollbar-width:thin}
+.track img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0d1520;scroll-snap-align:start;border-radius:6px;border:1px solid var(--line)}
+</style>
+<section id="decks"><div class="wrap">
+<h2>Training decks</h2>
+<p class="lead">Swipe, use the arrows, or click a deck and press left/right. Download the original PowerPoint with the red button.</p>
+<div class="decks">
+<div class="dk" data-p="web" data-c="15"><div class="bar"><h3>Web Exploitation · 15 slides</h3><div class="ctl"><a class="dl" href="decks/Web-Exploitation-CTF-Training.pptx" download="Web Exploitation - CTF Training.pptx">Download .pptx</a><button class="pv" aria-label="Previous slide">‹</button><span class="n">1 / 15</span><button class="nx" aria-label="Next slide">›</button></div></div><div class="track" tabindex="0" aria-label="Web Exploitation slides"></div></div>
+<div class="dk" data-p="df" data-c="13"><div class="bar"><h3>Digital Forensics · 13 slides</h3><div class="ctl"><a class="dl" href="decks/Digital-Forensics-HCLTech-AMPlified-Level-1.pptx" download="Digital Forensics - HCLTech AMPlified Level 1.pptx">Download .pptx</a><button class="pv" aria-label="Previous slide">‹</button><span class="n">1 / 13</span><button class="nx" aria-label="Next slide">›</button></div></div><div class="track" tabindex="0" aria-label="Digital Forensics slides"></div></div>
+</div>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+.card p{margin:4px 0 12px;color:var(--mute);font-size:15px}
+.card pre{background:var(--term);color:#dfe5e9;border-radius:4px;padding:12px 14px;margin:0;font:13.5px/1.6 "JetBrains Mono",monospace}
+.card .fix{font-size:14px;margin:12px 0 0;color:var(--ink)}.card .fix b{color:var(--red)}
+.copy{float:right;font:600 13px Inter;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tools span{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:14px}.tools b{color:var(--red)}
+</style>
+<section id="web"><div class="wrap">
+<h2>Web exploitation: anything the browser sends, you can change</h2>
+<p class="lead">From the Web Exploitation deck. Always recon first: page source, robots.txt, JS files, cookies, and exposed files like .git/ or .bak.</p>
+<div class="grid2" id="vulns"></div>
+<div class="tools">
+<span><b>F12 DevTools</b> · source, cookies, network</span>
+<span><b>Burp Suite CE</b> · intercept, Repeater</span>
+<span><b>curl</b> · <code>curl -i -b "role=admin" URL</code></span>
+<span><b>CyberChef</b> · Base64, hex, URL, JWT</span>
+</div>
+</div></section>
+
+<style>
+.rows{display:grid;gap:10px;margin-top:8px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;padding:14px 16px}
+.row b{font-family:"Inter Tight";font-size:17px}.row span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+.q3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.q3 div{background:var(--term);color:#eef1f3;border-radius:6px;padding:18px;font:600 17px/1.3 "Inter Tight"}.q3 em{display:block;color:var(--red);font-style:normal;font-size:28px}
+</style>
+<section id="forensics"><div class="wrap">
+<h2>Network forensics: prove one sentence, then ask what you need next</h2>
+<p class="lead">From the Digital Forensics deck. Challenge 06, “The Whispering Stack”, is rated hard and splits stolen data across four hidden channels. Work on a copy of the capture and note packet numbers as you go.</p>
+<div class="rows" id="fx"></div>
+<div class="q3"><div><em>1</em>What did I directly observe?</div><div><em>2</em>What else could explain it?</div><div><em>3</em>Which record would help me decide?</div></div>
+<p class="lead" style="margin-top:20px">Submitting: paste the complete flag, braces and case intact, into the question's Python editor, e.g. <code>print("heCTF{...}")</code>. No partial marks for a near miss.</p>
+</div></section>
+
+<style>
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+@media(max-width:820px){.start{grid-template-columns:1fr}}
+.creds{background:var(--term);color:#eef1f3;border-radius:6px;padding:20px;font:15px/1.9 "JetBrains Mono",monospace}
+.creds b{color:var(--red);font-weight:400}
+.lv{width:100%;border-collapse:collapse;font-size:15px}.lv td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv td:first-child{font-weight:600;white-space:nowrap;width:70px}.lv tr.hd td{font:700 14px "Inter Tight";color:var(--red);padding-top:18px}
+</style>
+<section id="natas"><div class="wrap">
+<h2>Practise legally on OverTheWire Natas</h2>
+<p class="lead">Each level is its own website. Every level hides the password for the next one. No SSH, just a browser, curl and a proxy. Try a level yourself before opening the walkthrough.</p>
+<div class="start">
+<div>
+<div class="creds">URL&nbsp;&nbsp;<b>http://natas0.natas.labs.overthewire.org</b><br>user natas0<br>pass natas0<br>next natasX.natas.labs.overthewire.org</div>
+<div class="btns" style="margin-top:14px">
+<a href="https://overthewire.org/wargames/natas/" style="background:var(--red);color:#fff">Natas official page</a>
+<a href="https://blog.certcube.com/overthewire-natas/" class="alt" style="color:var(--ink);border-color:var(--line)">Walkthrough (spoilers)</a></div>
+</div>
+<table class="lv" id="lv"></table>
+</div>
+</div></section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.vid{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;text-decoration:none;min-height:96px}
+.vid:hover,.vid:focus-visible{outline:2px solid var(--red)}
+.play{width:72px;height:52px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.vid strong{display:block;font:600 17px/1.25 "Inter Tight";margin-bottom:4px}.vid span{color:var(--mute);font-size:14px;word-break:break-all}
+</style>
+<section id="videos"><div class="wrap">
+<h2>Videos</h2>
+<p class="lead">Start with the Linux warm-up, watch the Natas walkthrough after trying the levels yourself, and the forensics video before the network challenge.</p>
+<div class="vids">
+<a class="vid" href="https://youtu.be/QuytAvGF7lk"><div class="play"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M0 0l22 12L0 24z" fill="#fff"/></svg></div><div><strong>Part 1 Learn Linux Through OverTheWire Bandit || Levels 0–6 Walkthrough</strong><span>Girithar Ram Ravindran · Linux warm-up</span></div></a>
+<a class="vid" href="https://youtu.be/nABbFGxcUCg"><div class="play"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M0 0l22 12L0 24z" fill="#fff"/></svg></div><div><strong>Natas OverTheWire Walkthrough 1-10 | Solve Every Level &amp; Learn Web Hacking</strong><span>Cyb3rak · 19:04 · web</span></div></a>
+<a class="vid" href="https://youtu.be/ld_ZER0HnZE"><div class="play"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M0 0l22 12L0 24z" fill="#fff"/></svg></div><div><strong>Forensics Basics For CTF | Tamil | ShaZ University</strong><span>ShaZ University · 8:06 · forensics</span></div></a>
+</div>
+</div></section>
+
+<style>
+#rules{background:var(--term);color:#eef1f3;border:0}
+#rules ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#rules li{border-left:3px solid var(--red);padding:6px 14px;color:#c9d1d7}
+#rules li b{display:block;color:#fff}
+footer{padding:22px 0;color:var(--mute);font-size:13px}
+</style>
+<section id="rules"><div class="wrap">
+<h2 style="margin-bottom:22px">Rules and habits</h2>
+<ul>
+<li><b>Stay in scope</b>Attack only the challenge servers. Outside a CTF, this is illegal without permission.</li>
+<li><b>No floods</b>No DoS or heavy brute force unless the rules allow it.</li>
+<li><b>Never share flags</b>Share techniques and resources, not answers.</li>
+<li><b>Simple first</b>A single quote, alert(1) or changing an ID solves more than you expect.</li>
+<li><b>Keep notes</b>Every URL, payload and result. It stops you repeating work.</li>
+<li><b>Time-box</b>Stuck 20 minutes? Move on, go back to recon later.</li>
+</ul>
+</div></section>
+<footer><div class="wrap">More free practice: PortSwigger Web Security Academy · picoCTF · TryHackMe free web rooms.</div></footer>
+
+<script>
+{
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const V=[
+['SQL injection','Your input is pasted into a database query. Look at logins, search boxes and ?id=. A lone quote that throws an error is a strong hint.',"SELECT * FROM users\nWHERE user='admin' -- ' AND pass=''\n# username: admin' --","Parameterised queries"],
+['Cross-site scripting','Input is echoed onto the page unescaped, so the browser runs it. In CTFs an admin bot visits your link and you steal its cookie.',"<script>alert(1)<\/script>\n<img src=x onerror=alert(1)>","Encode output"],
+['IDOR / broken access','You are logged in, but the app never checks the object is yours. Change IDs and role cookies and watch.',"GET /api/invoice?id=1042  ->  id=1001\nCookie: role=user  ->  role=admin\nGET /admin","Server-side ownership checks"],
+['Command injection','Input reaches a shell. Look for “ping a host” or converter features.',"127.0.0.1; ls\n127.0.0.1; cat flag.txt\n127.0.0.1;cat${IFS}flag.txt","No shell; allow-list input"],
+['Path traversal / LFI','Climb out of the intended folder with ../ to read other files.',"?file=../../../etc/passwd","Canonicalise paths"],
+['Upload, SSRF, JWT','Disguised uploads that run as code; making the server fetch internal URLs; decoding and editing tokens.',"shell.php.jpg\n?url=http://127.0.0.1/admin\n{\"user\":\"bob\",\"admin\":true}","Validate type, allow-list URLs, verify signatures"]];
+document.getElementById('vulns').innerHTML=V.map((v,i)=>`<div class="card"><button class="copy" data-i="${i}">Copy</button><h3>${v[0]}</h3><p>${v[1]}</p><pre>${esc(v[2])}</pre><p class="fix"><b>Defence:</b> ${v[3]}</p></div>`).join('');
+document.getElementById('vulns').addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;navigator.clipboard?.writeText(V[b.dataset.i][2]).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Select text'})});
+const F=[['Traces','Files and disks, memory, logs and network captures each keep different records of one action.'],['Preserve','Examine a copy, record the source, time zone and packet numbers, compare against another record, report what stays uncertain. SHA-256 hashes show the copy matches.'],['PCAP','A recording of packets seen at one point on the network. A missing packet may just be outside the camera’s view.'],['One packet','Time, addresses, protocol and payload. Even encrypted traffic leaks metadata: timing, direction, frequency, size.'],['DNS · TCP · TLS','Name lookup, ordered delivery, encryption. Three protocols can be one visit; retransmits are not repeat actions.'],['Wireshark','Packet list for timing and direction, details for fields, bytes for hex. Display filters hide rows but never change the file.']];
+document.getElementById('fx').innerHTML=F.map(f=>`<div class="row"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const L=[['Start here: levels 0–10'],['0–1','View page source for hidden content'],['2–3','Exposed directory listing; robots.txt'],['4','Spoof the Referer header'],['5','Edit a cookie to gain access'],['6–7','Included-file disclosure; path traversal (LFI)'],['8','Reverse a weak encoding (base64, hex, reverse)'],['9–10','Command injection and filter bypass via grep'],['Stretch: levels 11–17'],['11','Recover an XOR key from a cookie'],['12–13','File upload bypass, then magic-byte spoofing'],['14','SQL injection login bypass'],['15, 17','Blind SQLi, then time-based blind SQLi'],['16','Blind command injection via substitution']];
+document.getElementById('lv').innerHTML=L.map(r=>r.length==1?`<tr class="hd"><td colspan="2">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+document.querySelectorAll('.dk').forEach(d=>{const p=d.dataset.p,c=+d.dataset.c,t=d.querySelector('.track'),n=d.querySelector('.n');
+t.innerHTML=Array.from({length:c},(_,i)=>`<img src="slides/${p}-${String(i+1).padStart(2,'0')}.jpg" alt="Slide ${i+1}" loading="lazy" width="1280" height="720">`).join('');
+const cur=()=>Math.round(t.scrollLeft/(t.clientWidth+12));const go=k=>{const i=Math.max(0,Math.min(c-1,cur()+k));t.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+d.querySelector('.pv').addEventListener('click',()=>go(-1));d.querySelector('.nx').addEventListener('click',()=>go(1));
+t.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}if(e.key=='ArrowRight'){e.preventDefault();go(1)}});
+t.addEventListener('scroll',()=>{n.textContent=(cur()+1)+' / '+c},{passive:true})});
+
+}
+</script>
+</body>
+</html>
