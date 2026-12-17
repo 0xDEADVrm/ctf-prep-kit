@@ -61,7 +61,7 @@ nav.jump a:hover,nav.jump a:focus-visible{background:var(--bg);outline:2px solid
 @media(max-width:900px){nav.jump{position:static}}
 </style>
 <nav class="jump"><div class="scroll">
-<a href="#path">Study path</a><a href="#decks">Decks</a><a href="#web">Web cheat sheet</a><a href="#forensics">Forensics notes</a><a href="#natas">Natas practice</a><a href="#videos">Videos</a><a href="#rules">Rules</a>
+<a href="#path">Study path</a><a href="#decks">Decks</a><a href="#web">Web cheat sheet</a><a href="#forensics">Forensics notes</a><a href="#natas">Natas practice</a><a href="#videos">Videos</a><a href="#rules">Rules</a><a href="#author">Built by</a>
 </div></nav>
 
 <style>
@@ -197,7 +197,38 @@ footer{padding:22px 0;color:var(--mute);font-size:13px}
 <li><b>Time-box</b>Stuck 20 minutes? Move on, go back to recon later.</li>
 </ul>
 </div></section>
-<footer><div class="wrap">More free practice: PortSwigger Web Security Academy · picoCTF · TryHackMe free web rooms.</div></footer>
+<style>
+.author{background:var(--panel)}
+.au{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:start}
+.mono{width:120px;height:120px;border-radius:8px;background:var(--term);color:#fff;display:grid;place-items:center;font:700 44px "Inter Tight";border-bottom:5px solid var(--red)}
+.au .role{color:var(--mute);margin:6px 0 14px;font-weight:600}
+.au p.bio{max-width:70ch;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:18px}
+.facts div{background:var(--bg);border-radius:6px;padding:12px 14px;font-size:15px}.facts b{display:block;font:600 13px Inter;color:var(--red);margin-bottom:2px}
+.links{display:flex;flex-wrap:wrap;gap:10px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}
+.links a:focus-visible,.links a:hover{outline:2px solid var(--red)}
+@media(max-width:600px){.au{grid-template-columns:1fr}.mono{width:84px;height:84px;font-size:32px}}
+</style>
+<section id="author" class="author"><div class="wrap au">
+<div class="mono" aria-hidden="true">HV</div>
+<div>
+<h2>Built by Hemanth Karal Varmaa M</h2>
+<p class="role">Third-year Cybersecurity student, Panimalar Engineering College · WhiteSec Club coordinator</p>
+<p class="bio">Hands-on in web and network VAPT, MITMProxy traffic analysis and Python security automation, with interests across penetration testing, cloud security and AI-driven security tooling. Currently looking for an offensive security or VAPT internship to help secure real-world infrastructure.</p>
+<div class="facts">
+<div><b>Internships</b>ASSR Emphorium · CRIAI</div>
+<div><b>Certifications</b>CPT, Cybertronium · CPT, RedTeam Hacker Academy</div>
+<div><b>Recognition</b>Responsible Disclosure Hall of Fame, for reporting a server version disclosure</div>
+<div><b>Focus</b>Web &amp; network VAPT · MITMProxy · Python automation</div>
+</div>
+<div class="links">
+<a href="https://varmaa.me">varmaa.me</a>
+<a href="https://github.com/0xDEADVrm">GitHub · 0xDEADVrm</a>
+<a href="mailto:varmaa.org@gmail.com">varmaa.org@gmail.com</a>
+</div>
+</div>
+</div></section>
+<footer><div class="wrap">More free practice: PortSwigger Web Security Academy · picoCTF · TryHackMe free web rooms. · Built by Hemanth Karal Varmaa M · <a href="https://varmaa.me">varmaa.me</a></div></footer>
 
 <script>
 {
